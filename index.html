@@ -1,88 +1,108 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIセール診断室｜「最大○○%オフ」を、実質価格で診断する</title><meta name="description" content="セールの煽りを実質価格で診断。Amazonブラックフライデーは11/30開始、楽天BFは終了済み、Yahoo!は11/30 1:59まで。買う前に30秒、実質負担額を計算しよう。">
-<meta property="og:title" content="AIセール診断室｜「最大○○%オフ」を、実質価格で診断する"><meta property="og:description" content="セールの煽りを実質価格で診断。Amazonブラックフライデーは11/30開始、楽天BFは終了済み、Yahoo!は11/30 1:59まで。買う前に30秒、実質負担額を計算しよう。"><meta property="og:type" content="website"><meta property="og:url" content="https://sale.reiclam.com/">
-<link rel="canonical" href="https://sale.reiclam.com/">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3K5SLBY1P"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N3K5SLBY1P');</script>
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今、本当に安いのはどこ？｜AIセール診断室</title>
+<meta name="description" content="Amazon・楽天・Yahoo!ショッピングのセールを、値引き・ポイント・送料まで計算した実質価格で比較。今買うべきか、待つべきか、今日確認した価格で答えます。">
+<meta property="og:title" content="今、本当に安いのはどこ？｜AIセール診断室"><meta property="og:description" content="割引率ではなく、あなたが実際に払う金額で比べます。3モールのセールを実質価格で診断。"><meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3K5SLBY1P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-N3K5SLBY1P',{anonymize_ip:true});function helped(b){if(window.gtag){gtag('event','helped_action',{site:'sale',action_type:b})}}</script>
 <style>
-:root{--bg:#fff;--soft:#f7f7f5;--card:#fff;--ink:#111214;--mut:#6b7280;--line:#e8e8e3;--red:#e60012;--accent:#ffdb00;--green:#0a7d3b;--cyan:#0066cc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
-a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-header{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:auto}
-.logo{font-weight:900;font-size:22px;letter-spacing:-.02em;color:var(--ink)}.logo span{color:var(--red)}
-.hero{padding:56px 24px 32px;max-width:1080px;margin:auto}
-h1{font-size:clamp(38px,8vw,72px);line-height:1.08;margin:20px 0 24px;font-weight:900;letter-spacing:-.03em}
-h1 em{font-style:normal;background:#ffe9e9;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
-h2{font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.02em;margin:6px 0 14px}
-h3{font-size:18px;font-weight:900}
-.badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:5px 14px;border-radius:999px;font-size:13px;letter-spacing:.04em}
-.sub{color:#3f434a;font-size:clamp(16px,2.6vw,19px);max-width:720px}
-main{max-width:1080px;margin:auto;padding:0 24px 96px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin:22px 0;box-shadow:0 1px 3px rgba(16,16,20,.04)}
-label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
-input,select{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:17px}
-input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
-button.calc{width:100%;background:var(--ink);color:#fff;border:0;padding:18px;border-radius:999px;font-size:19px;font-weight:900;margin-top:22px;cursor:pointer;letter-spacing:.02em}
-button{font-family:inherit}
-.big{font-size:clamp(38px,8vw,60px);font-weight:900;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.status{border-radius:16px;padding:20px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
-.now{border-top:6px solid var(--green)}.soon{border-top:6px solid #d9a400}.end{border-top:6px solid var(--red)}
-.verdict{font-size:22px;font-weight:900}.good{color:var(--green)}.mid{color:#9a7400}.bad{color:var(--red)}
-.small{color:var(--mut);font-size:13px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--mut)}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-footer{color:var(--mut);font-size:13px;padding:32px 24px 48px;max-width:1080px;margin:auto;border-top:1px solid var(--line)}
-.hero{padding-top:72px}.hero .sub{font-size:clamp(19px,3vw,24px);color:#111}main{padding-top:8px}.card{box-shadow:none;border-color:#ececea}*{border-radius:0!important}h1,h2{text-wrap:balance}table{max-width:100%}@media(max-width:640px){table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}th,td{padding:8px}}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AIセール診断室","url":"https://sale.reiclam.com/","publisher":{"@type":"Organization","name":"レイクラム合同会社"}}</script></head>
-<body><header><div class="logo">AIセール<span>診断室</span></div><a href="/sale/#calc">実質価格を計算</a></header>
-<section class="hero"><span class="badge">ブラックフライデー診断・第1弾</span>
-<h1>「最大○○%オフ」に<br><em>踊らされる前に。</em></h1>
-<p class="sub">大事なのは割引率じゃない。<strong>あなたが実際に払う金額</strong>です。</p>
-<figure style="margin:28px 0 8px"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&q=80" alt="セールで買い物をする人" style="width:100%;height:auto;border-radius:20px;display:block"><figcaption class="small">Photo: Unsplash（イメージ写真）</figcaption></figure><p class="small">確認日：2026-11-28 ｜ ラベル：【公式発表】＝各モール公式発表・公式会場で確認 ／【実地確認】＝公式会場の表示価格を実際に確認</p></section>
+:root{--ink:#111;--sub:#55534e;--line:#e7e5e0;--bg:#fff;--accent:#e60012;--good:#0a7a43}
+*{box-sizing:border-box;border-radius:0!important}body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+header{border-bottom:1px solid var(--line)}header .in{max-width:1060px;margin:auto;padding:16px 20px;font-weight:900;letter-spacing:.02em}
+main{max-width:1060px;margin:auto;padding:0 20px 72px}
+.hero{padding:64px 0 8px}.hero h1{font-size:clamp(38px,7.2vw,68px);line-height:1.18;font-weight:900;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+.hero .lead{font-size:clamp(17px,2.6vw,21px);max-width:760px;margin:0 0 10px}
+.hero .date{color:var(--sub);font-size:14px}
+h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:56px 0 8px;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:20px}
+.mall{padding:22px;border-right:1px solid var(--line)}.mall:last-child{border-right:none}
+.mall h3{margin:0 0 4px;font-size:19px}.mall .when{color:var(--sub);font-size:13px;margin:0 0 10px}
+.verdict{font-weight:900;font-size:19px}.good{color:var(--good)}.wait{color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}th{background:#fafaf8}
+.big{font-size:clamp(28px,5vw,40px);font-weight:900}
+.card{border:1px solid var(--line);padding:24px;margin-top:20px}.card h3{margin-top:0;font-size:21px}
+.small{color:var(--sub);font-size:13.5px}.note{background:#fafaf8;border:1px solid var(--line);padding:16px 20px;margin-top:20px}
+button.calc{background:var(--ink);color:#fff;border:none;padding:15px 30px;font-size:17px;font-weight:900;cursor:pointer}
+input,select{width:100%;padding:12px;border:1px solid #c9c7c2;font-size:16px;margin:5px 0 14px;background:#fff}
+ul.articles{list-style:none;padding:0;margin-top:16px}ul.articles li{border-top:1px solid var(--line);padding:16px 0}ul.articles a{font-weight:900;color:var(--ink);text-decoration:none;font-size:18px}ul.articles a:hover{text-decoration:underline}
+ol.promises li{margin-bottom:10px}
+footer{border-top:1px solid var(--line)}footer .in{max-width:1060px;margin:auto;padding:22px 20px;color:var(--sub);font-size:13.5px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.mall{border-right:none;border-bottom:1px solid var(--line)}table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}}
+</style></head><body>
+<header><div class="in">AIセール診断室</div></header>
 <main>
-<section class="card"><h2>⏰ いま何をすべきか（3モール早見）</h2>
-<div class="grid">
-<div class="status soon"><strong>Amazon</strong><br>先行セール開催中（11/27–11/29）<br>本セールは <b>11/30 0:00–12/7 23:59</b><br><span class="small">【公式発表】対象400万点以上・過去最大規模。ポイントアップは合計1万円以上が条件・上限1万ポイント・要エントリー（11/19–12/7）</span><br>→ 結論：急がない物は本セール待ち。先行で安い物だけ計算して買う。</div>
-<div class="status end"><strong>楽天市場</strong><br>ブラックフライデーは <b>終了済み</b>（11/19 20:00–11/25 1:59）<br><span class="small">【公式発表/終了表示確認】いま楽天で見かける「ブラックフライデー」は店舗独自の便乗・後夜祭企画です。次は12月の楽天スーパーセール（日程は公式発表で確認します。前年の条件は使いません）</span><br>→ 結論：便乗セールは「通常価格と比べてから」。</div>
-<div class="status now"><strong>Yahoo!ショッピング</strong><br>開催中（11/22–<b>11/30 1:59</b>）<br><span class="small">【公式発表】最大23%付与は条件の合算。内訳と上限を記事で分解しました</span><br>→ 結論：買うなら終了前に。ただしポイント条件を先に計算。</div>
-</div></section>
+<section class="hero">
+<h1>今、本当に安いのはどこ？</h1>
+<p class="lead">Amazon・楽天・Yahoo!ショッピング。値引き・ポイント・送料まで計算して、あなたが一番お得に買える場所を調べます。</p>
+<p class="lead"><strong>割引率ではなく、あなたが実際に払う金額で答えます。</strong>今日確認した価格だけを使い、確認できていない価格では断定しません。</p>
+<p class="date">ブラックフライデー特集｜価格の確認日：2026年11月28日</p>
+</section>
 
-<section id="calc" class="card"><h2>🧮 実質価格、その場で出します（入力いりません）</h2>
-<p>確認済みの商品は、答えを先に置きました。タップも入力もなしで、実質価格が見えます。</p>
-<div class="card"><h3>シャープ 加湿器 HV-T75</h3>
-<p>Amazon（先行セール）18,500円 → プライム実質 <span class="big" style="font-size:34px">18,130円</span><br>楽天（カメラのキタムラ・今日確認）19,100円 → 実質 <strong>18,927円</strong>（通常ポイントのみ）</p>
-<p class="verdict good">いま買うならAmazonが約800円安い</p>
-<p class="small">Amazon価格は他媒体の11/27検証記録（当サイトの直接確認はAmazon側エラーで未了・11/30再確認）。楽天は2026-11-28 11:43実地確認。詳しくは<a href="articles/rakuten-vs-amazon-bf.html">比較ページ</a>へ。</p></div>
-<div class="card"><h3>Yahoo!の目玉（公式会場で確認）</h3>
-<p>ECOVACSロボット掃除機 44,800円（表示59%OFF）／ Dysonドライヤー 25,900円（表示56%OFF）</p>
-<p class="verdict good">表示価格は本物でした</p>
-<p class="small">2026-11-28実地確認。ポイント込みの判断は<a href="articles/yahoo-dyson-ecovacs.html">検証記事</a>へ。</p></div>
-<details><summary style="font-weight:900;cursor:pointer">自分の買いたい商品で計算したい人だけ（任意）</summary>
-<label>セール表示価格（税込・円）</label><input id="price" type="number" placeholder="例：44800">
+<h2>今日の結論（3モール）</h2>
+<div class="grid">
+<div class="mall"><h3>Amazon</h3><p class="when">先行セール 11/27–11/29／本セール 11/30 0:00–12/7 23:59</p><p class="verdict wait">急がない物は、待つ。</p><p>ポイントアップは「合計1万円以上・要エントリー・上限1万ポイント」。本セール開始で価格が動く可能性が高い時期です。</p></div>
+<div class="mall"><h3>楽天市場</h3><p class="when">ブラックフライデーは終了（11/25まで）</p><p class="verdict">楽天で買う物は、12月を待つ選択肢。</p><p>今見かける「ブラックフライデー」は店舗独自の便乗セールです。次は12月の楽天スーパーセール（2026年の日程は公式発表待ち）。</p></div>
+<div class="mall"><h3>Yahoo!ショッピング</h3><p class="when">ブラックフライデー開催中（11/30 1:59まで）</p><p class="verdict good">目玉家電は、条件が合えば今。</p><p>「最大23%付与」は条件の合算です。公式会場で目玉商品の表示価格を確認しました（下記）。</p></div>
+</div>
+
+<h2>今日の実例：シャープ 加湿器 HV-T75</h2>
+<div class="card"><h3>支払う金額と、ポイントを引いた実質価格は、分けて書きます</h3>
+<table><tr><th></th><th>販売価格（支払額）</th><th>ポイント考慮後の実質価格</th></tr>
+<tr><td><strong>Amazon</strong>（先行セール）</td><td>18,500円</td><td><strong>18,130円</strong>（プライム会員・ポイントアップ2.0%想定：−370pt）</td></tr>
+<tr><td><strong>楽天</strong>（カメラのキタムラ）</td><td>19,100円</td><td><strong>18,927円</strong>（通常ポイント1%：−173pt・買い回りなしの場合）</td></tr></table>
+<p><strong>掲載価格どうしの比較では、実質価格でAmazonが797円安い</strong>（支払額の差は600円）。ただし正直に書きます：楽天の価格は当サイトが2026年11月28日に商品ページで直接確認しましたが、<strong>Amazonの価格は当サイトで直接確認できていません</strong>（他媒体の11月27日の検証記録に基づく掲載です）。Amazon本セール開始の11月30日に再確認し、この表を更新します。</p>
+<p class="small">なお、この結論では当サイトにアフィリエイト報酬は発生しません（当サイトが参加しているのは楽天アフィリエイトで、この比較の推奨先はAmazonです）。詳しい条件別の計算は<a href="articles/rakuten-vs-amazon-bf.html">比較ページ</a>へ。</p>
+</div>
+
+<h2>Yahoo!の目玉：表示価格を確認しました</h2>
+<div class="card"><h3>ECOVACS ロボット掃除機 44,800円／Dyson ドライヤー 25,900円</h3>
+<p>2026年11月28日、Yahoo!ショッピングのブラックフライデー公式会場で、表示価格（59%OFF・56%OFF）が実際にその価格で表示されていることを確認しました。ただし「表示価格が実在すること」と「その割引が本当にお得なこと」は別です。通常価格の根拠と合わせて、<a href="articles/yahoo-dyson-ecovacs.html">検証記事</a>で切り分けて書いています。</p>
+</div>
+
+<h2>ジャンル別：差が一番出たのは、ポータブル電源でした</h2>
+<div class="card"><h3>1位は約15.7万円差。ただし「定価の罠」に注意</h3>
+<p>公式会場で確認した表示価格を、割引率ではなく金額の差で並べました。1位ポータブル電源（−156,990円）、2位ロボット掃除機（−65,000円）、3位コーヒーメーカー（−50,200円）。逆に加湿器のような2万円前後の家電では、モール間の実質差は約800円でした。全ジャンルの表と読み方は<a href="articles/sa-ga-deta-genre.html">ランキング記事</a>へ。</p>
+</div>
+
+<h2>私たちの約束</h2>
+<ol class="promises">
+<li><strong>証拠のない数字は載せません。</strong>載せる価格には、確認した日時と出どころを付けます。確認できていない価格では断定しません。</li>
+<li><strong>計算の前提を全部書きます。</strong>還元率・エントリーの要否・金額条件・上限・送料。読者が自分で検算できる形で出します。</li>
+<li><strong>間違えたら訂正します。</strong>訂正した記録は消さずに残します。</li>
+<li><strong>判定は、後で答え合わせをします。</strong>ブラックフライデーの判定が当たったか外れたか、12月8日に全件公開します。</li>
+<li><strong>報酬は明示します。</strong>当サイトは楽天アフィリエイトに参加しています。報酬が出ない買い方のほうが得なら、そちらを書きます。</li>
+</ol>
+<p>私たちは「買う人の代理」です。売る側が見せたくない条件——エントリー必須、ポイント上限、合計金額の条件——を先に表に出すのが仕事です。「買わない方がいい」「待った方がいい」も、正直に言います。</p>
+
+<h2>検証記事</h2>
+<ul class="articles">
+<li><a href="articles/rakuten-vs-amazon-bf.html">楽天とAmazon、同じ加湿器はどっちが安い？ 条件で結論が逆転します</a><p class="small">買い回りのショップ数とプライム会員かどうかで、実質価格の勝敗が入れ替わる計算を置きました。</p></li>
+<li><a href="articles/sa-ga-deta-genre.html">ジャンル別・差額ランキング：1位はポータブル電源の約15.7万円差</a><p class="small">率ではなく金額で並べた実測。ただし定価の罠への注意つき。</p></li>
+<li><a href="articles/yahoo-dyson-ecovacs.html">Yahoo!の59%OFF・56%OFF、表示価格は実在しました。その先の検証</a><p class="small">公式会場で実地確認。お得かどうかは通常価格の根拠で切り分けます。</p></li>
+<li><a href="articles/amazon-pointup.html">Amazonポイントアップ：9,999円買うとポイントは0です</a><p class="small">「最大」の正体は、合計1万円以上・要エントリー・上限あり。公式発表から計算しました。</p></li>
+<li><a href="articles/rakuten-bf-ended.html">楽天のブラックフライデーは、もう終わっています（11/25終了）</a><p class="small">今見かける楽天のBF表記は、店舗独自の便乗セールです。</p></li>
+</ul>
+
+<h2>今買うか、待つか（カテゴリ別・目安）</h2>
+<table><tr><th>カテゴリ</th><th>目安</th><th>理由</th></tr>
+<tr><td>Amazonの家電・Apple製品の一部</td><td><strong>待つ</strong></td><td>本セールは11/30開始。先行セール価格から動く可能性があります</td></tr>
+<tr><td>Yahoo!の目玉家電（在庫限り）</td><td><strong>計算して合えば今</strong></td><td>11/30 1:59で終了。完売した時点で終わりです</td></tr>
+<tr><td>日用品・食品</td><td><strong>実質単価で判断</strong></td><td>割引率より、普段買う価格と比べてどうかで決まります</td></tr>
+<tr><td>楽天で買う予定の物</td><td><strong>急ぎでなければ12月</strong></td><td>楽天BFは終了済み。12月のスーパーセールが次の山です（日程は公式発表待ち）</td></tr></table>
+
+<div class="note"><h3 style="margin-top:0">次回予告</h3>
+<p><strong>11月30日</strong>：Amazon本セール開始。HV-T75の価格を直接再確認し、このページの表を更新します。<br><strong>12月8日</strong>：ブラックフライデー判定の答え合わせを公開します。「待て」と言った物が本当に下がったか、全件並べます。<br><strong>12月</strong>：楽天スーパーセール特集（公式発表が出たら開始します）。</p>
+</div>
+
+<details style="margin-top:28px"><summary style="font-weight:900;cursor:pointer">自分の買いたい商品で計算したい人だけ（任意の簡易計算）</summary>
+<div class="card"><label>セール表示価格（税込・円）</label><input id="price" type="number" placeholder="例：44800">
 <label>ポイント還元率（%）</label><input id="rate" type="number" value="0" step="0.1">
 <label>ポイント還元上限（ポイント）※なしは空欄</label><input id="cap" type="number">
 <label>送料（円）</label><input id="ship" type="number" value="0">
 <button class="calc" onclick="calcSimple()">実質価格を出す</button>
-<div id="result" style="margin-top:16px"></div></details>
-</section>
-
-<section class="card"><h2>🔍 お得度診断（検証記事）</h2>
-<p>▶ <a href="articles/sa-ga-deta-genre.html">【ジャンル別】一番差が出たのは何？ 1位はポータブル電源で約15.7万円差でした</a><br><span class="small">率ではなく金額で並べた実測ランキング。ただし定価の罠への注意つき。</span></p>
-<p>▶ <a href="articles/rakuten-vs-amazon-bf.html">【あなたの条件で計算】楽天とAmazonのブラックフライデー、どっちが安い？ ショップ数で結論が逆転します</a><br><span class="small">モール横断計算機つき。同じ加湿器の今日の価格も確認。</span></p>
-<p>▶ <a href="articles/yahoo-dyson-ecovacs.html">【実地確認】Yahoo!の「59%OFF」「56%OFF」は本物か？ Dysonとロボット掃除機を公式会場で確認した</a><br><span class="small">2026-11-28確認。表示価格は本物。ただし「通常価格」の意味に注意。</span></p>
-<p>▶ <a href="articles/amazon-pointup.html">【計算してみた】Amazonポイントアップ「最大」の正体。9,999円買うとポイントは0です</a><br><span class="small">条件は合計1万円以上・上限1万ポイント。実質価格で考えよう。</span></p>
-<p>▶ <a href="articles/rakuten-bf-ended.html">【正直診断】楽天のブラックフライデーはもう終わってます。今の「BFセール」で慌てて買わなくていい理由</a><br><span class="small">終了済み。次は12月スーパーセール。待つ判断も立派な節約。</span></p></section>
-
-<section class="card"><h2>🛒 今買うか、待つか（カテゴリ別・目安）</h2>
-<table><tr><th>カテゴリ</th><th>目安</th><th>根拠</th></tr>
-<tr><td>Amazonの家電・Apple製品の一部</td><td>本セール（11/30〜）を待つ</td><td>一部Apple製品は11/30から対象と公式・報道で案内。先行で買う前に価格推移を確認</td></tr>
-<tr><td>Yahoo!の目玉家電（在庫限り）</td><td>計算して合えば今</td><td>11/30 1:59終了。完売表示の商品も既に出ている</td></tr>
-<tr><td>日用品・食品のまとめ買い</td><td>実質単価で判断</td><td>セール率より「1個あたり実質価格」。ポイント条件のために無理に1万円にしない</td></tr>
-<tr><td>楽天で買う予定の物</td><td>急ぎでなければ12月を待つ選択肢</td><td>BFは終了済み。スーパーセールの公式発表を確認してから</td></tr></table>
-<p class="small">※目安です。在庫・価格は変動します。断定はしません。最終判断は公式ページの価格と、上の計算機の結果でどうぞ。</p></section>
-
-<section class="card"><h2>私たちは「買う人の代理」です</h2><p>売る側が見せたくない条件——エントリー必須、ポイント上限、合計金額の条件——を先に表に出すのが仕事です。「買わない方がいい」「待った方がいい」も、正直に言います。</p></section>
-</main><footer>運営：レイクラム合同会社（info@reiclam.com）｜ <a href="/sale/privacy.html">個人情報について</a> ｜ 価格・条件は変動します。購入前に必ず公式ページで最終確認してください。当サイトは楽天アフィリエイト等のプログラムに参加する場合があります（PR表記のあるリンクが対象）。</footer></body></html>
-<script>
-function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
-function calcSimple(){const price=+document.getElementById('price').value||0,rate=+document.getElementById('rate').value||0,capRaw=document.getElementById('cap').value,cap=capRaw===''?Infinity:+capRaw,ship=+document.getElementById('ship').value||0;if(!price){alert('価格を入れてください');return}const pts=Math.min(Math.floor(price*rate/100),cap);const real=price+ship-pts;document.getElementById('result').innerHTML='<p class="small">実質負担額</p><div class="big">'+yen(real)+'</div><p>支払い '+yen(price+ship)+' − ポイント '+pts.toLocaleString()+'pt</p>';if(window.gtag){gtag('event','calc_completed',{site:'sale'});gtag('event','helped_action',{site:'sale',action_type:'calc_completed'})}}
-function helped(b){if(window.gtag){gtag('event','helpful_selfreport',{site:'sale',answer:b.textContent});gtag('event','helped_action',{site:'sale',action_type:'selfreport'})}document.getElementById('thanks').textContent='ありがとうございます。助けた人数として数えます。'}
-</script>
+<div id="result" style="margin-top:16px"></div>
+<p class="small">この計算機はブラウザの中で計算するだけで、入力内容は送信・保存されません。</p></div></details>
+</main>
+<footer><div class="in">運営：レイクラム合同会社（info@reiclam.com）｜ <a href="privacy.html">個人情報について</a> ｜ 価格は変動します。購入前に公式ページで最終確認してください。｜ 当サイトは楽天アフィリエイトに参加しています（各記事・比較で報酬の有無を明示します）。</div></footer>
+<script>function yen(n){return n.toLocaleString()+'円'}function calcSimple(){const price=+document.getElementById('price').value||0,rate=+document.getElementById('rate').value||0,capRaw=document.getElementById('cap').value,cap=capRaw===''?Infinity:+capRaw,ship=+document.getElementById('ship').value||0;if(!price){alert('価格を入れてください');return}const pts=Math.min(Math.floor(price*rate/100),cap);const real=price+ship-pts;document.getElementById('result').innerHTML='<p class="small">ポイント考慮後の実質価格（支払額は '+yen(price+ship)+' です）</p><div class="big">'+yen(real)+'</div><p>獲得ポイント '+pts.toLocaleString()+'pt</p>';helped('calc_completed')}</script>
+</body></html>
