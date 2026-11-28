@@ -41,17 +41,19 @@ footer{color:var(--mut);font-size:13px;padding:32px 24px 48px;max-width:1080px;m
 <section class="card"><h2>🧮 モール横断 実質価格計算機（あなたの条件版）</h2>
 <div class="grid"><div>
 <h3>Amazon側</h3>
-<label>Amazonの価格（税込・円）</label><input id="ap" type="number" placeholder="例：18500">
-<label>今回のAmazon合計買い物額（税込・円）※ポイントアップの段階判定に使います</label><input id="atotal" type="number" placeholder="例：18500">
+<label>Amazonの価格（税込・円）</label><input id="ap" type="number" value="18500">
+<label>今回のAmazon合計買い物額（税込・円）※ポイントアップの段階判定に使います</label><input id="atotal" type="number" value="18500">
 <label>プライム会員</label><select id="prime"><option value="1">プライム会員</option><option value="0">プライム会員ではない</option></select>
 <label>支払い</label><select id="mc"><option value="0">通常の支払い</option><option value="1">Amazon Mastercard（+1.0%）</option></select>
 </div><div>
 <h3>楽天側</h3>
-<label>楽天の価格（税込・円）</label><input id="rp" type="number" placeholder="例：19100">
+<label>楽天の価格（税込・円）</label><input id="rp" type="number" value="19100">
 <label>買いまわりで達成できるショップ数</label><select id="shops"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option></select>
 <p class="small">楽天の特典は「税抜・クーポン適用後」に（ショップ数−1）%相当、上限は期間合計7,000ポイント。通常ポイント1%（税抜）も加えます。※ブラックフライデー2026の条件で計算（同企画は終了済み。次のスーパーセール用に条件は差し替え予定）</p>
 </div></div>
-<button class="calc" onclick="calc()">私の条件だと、どっちが安い？</button>
+<p style="font-weight:900">よくある買い方（タップで即・答えが出ます）</p>
+<p><button onclick="scenario(1,1)">家電1点だけ・プライム会員</button> <button onclick="scenario(1,0)">家電1点だけ・プライムではない</button> <button onclick="scenario(10,1)">10ショップ回れる・プライム会員</button> <button onclick="scenario(3,1)">3ショップくらい・プライム会員</button></p>
+<button class="calc" onclick="calc()">この条件で計算する</button>
 <div id="result" style="margin-top:20px"></div></section>
 
 <section class="card"><h2>🔍 同じ加湿器で確かめた（シャープ HV-T75）</h2>
@@ -89,5 +91,7 @@ function calc(){
  +'<div class="card"><strong>この計算で、買う場所は決まりましたか？</strong><br><button onclick="helped(this)">決まった</button> <button onclick="helped(this)">逆転することに驚いた</button> <button onclick="helped(this)">まだ迷う</button><p id="thanks" class="small"></p></div>';
  if(window.gtag){gtag('event','calc_completed',{site:'sale',calc:'mall_compare'});gtag('event','helped_action',{site:'sale',action_type:'calc_completed'})}
 }
+function scenario(shops,prime){document.getElementById('shops').value=String(shops);document.getElementById('prime').value=prime?'1':'0';calc();document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+window.addEventListener('load',function(){calc()});
 function helped(b){if(window.gtag){gtag('event','helpful_selfreport',{site:'sale',answer:b.textContent});gtag('event','helped_action',{site:'sale',action_type:'selfreport'})}document.getElementById('thanks').textContent='ありがとうございます。助けた人数として数えます。'}
 </script>

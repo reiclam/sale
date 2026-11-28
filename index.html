@@ -45,17 +45,24 @@ footer{color:var(--mut);font-size:13px;padding:32px 24px 48px;max-width:1080px;m
 <div class="status now"><strong>Yahoo!ショッピング</strong><br>開催中（11/22–<b>11/30 1:59</b>）<br><span class="small">【公式発表】最大23%付与は条件の合算。内訳と上限を記事で分解しました</span><br>→ 結論：買うなら終了前に。ただしポイント条件を先に計算。</div>
 </div></section>
 
-<section id="calc" class="card"><h2>🧮 実質価格 計算機</h2>
-<p>セール価格に、ポイントとクーポンを正しく入れてください。上限を超えたポイントは付きません。エントリーしていないポイントも付きません。そこを自動で止めます。</p>
+<section id="calc" class="card"><h2>🧮 実質価格、その場で出します（入力いりません）</h2>
+<p>確認済みの商品は、答えを先に置きました。タップも入力もなしで、実質価格が見えます。</p>
+<div class="card"><h3>シャープ 加湿器 HV-T75</h3>
+<p>Amazon（先行セール）18,500円 → プライム実質 <span class="big" style="font-size:34px">18,130円</span><br>楽天（カメラのキタムラ・今日確認）19,100円 → 実質 <strong>18,927円</strong>（通常ポイントのみ）</p>
+<p class="verdict good">いま買うならAmazonが約800円安い</p>
+<p class="small">Amazon価格は他媒体の11/27検証記録（当サイトの直接確認はAmazon側エラーで未了・11/30再確認）。楽天は2026-11-28 11:43実地確認。詳しくは<a href="articles/rakuten-vs-amazon-bf.html">比較ページ</a>へ。</p></div>
+<div class="card"><h3>Yahoo!の目玉（公式会場で確認）</h3>
+<p>ECOVACSロボット掃除機 44,800円（表示59%OFF）／ Dysonドライヤー 25,900円（表示56%OFF）</p>
+<p class="verdict good">表示価格は本物でした</p>
+<p class="small">2026-11-28実地確認。ポイント込みの判断は<a href="articles/yahoo-dyson-ecovacs.html">検証記事</a>へ。</p></div>
+<details><summary style="font-weight:900;cursor:pointer">自分の買いたい商品で計算したい人だけ（任意）</summary>
 <label>セール表示価格（税込・円）</label><input id="price" type="number" placeholder="例：44800">
-<label>通常価格（税込・円）※分かれば。割引の真偽判定に使います</label><input id="normal" type="number" placeholder="例：109800">
-<label>クーポン割引（円）</label><input id="coupon" type="number" value="0">
 <label>ポイント還元率（%）</label><input id="rate" type="number" value="0" step="0.1">
-<label>ポイント還元上限（ポイント）※上限なしは空欄</label><input id="cap" type="number" placeholder="例：10000">
-<label>ポイントをもらう条件</label><select id="cond"><option value="ok">条件を満たしている（エントリー済み・金額条件クリア）</option><option value="noentry">まだエントリーしていない</option><option value="under">金額条件に届いていない（例：合計1万円未満）</option></select>
+<label>ポイント還元上限（ポイント）※なしは空欄</label><input id="cap" type="number">
 <label>送料（円）</label><input id="ship" type="number" value="0">
-<button class="calc" onclick="calc()">実質価格を診断する</button>
-<div id="result" style="margin-top:20px"></div></section>
+<button class="calc" onclick="calcSimple()">実質価格を出す</button>
+<div id="result" style="margin-top:16px"></div></details>
+</section>
 
 <section class="card"><h2>🔍 お得度診断（検証記事）</h2>
 <p>▶ <a href="articles/rakuten-vs-amazon-bf.html">【あなたの条件で計算】楽天とAmazonのブラックフライデー、どっちが安い？ ショップ数で結論が逆転します</a><br><span class="small">モール横断計算機つき。同じ加湿器の今日の価格も確認。</span></p>
@@ -75,18 +82,6 @@ footer{color:var(--mut);font-size:13px;padding:32px 24px 48px;max-width:1080px;m
 </main><footer>運営：レイクラム合同会社（info@reiclam.com）｜ <a href="/sale/privacy.html">個人情報について</a> ｜ 価格・条件は変動します。購入前に必ず公式ページで最終確認してください。当サイトは楽天アフィリエイト等のプログラムに参加する場合があります（PR表記のあるリンクが対象）。</footer></body></html>
 <script>
 function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
-function calc(){
- const price=+document.getElementById('price').value||0, normal=+document.getElementById('normal').value||0, coupon=+document.getElementById('coupon').value||0, rate=+document.getElementById('rate').value||0, capRaw=document.getElementById('cap').value, cap=capRaw===''?Infinity:+capRaw, cond=document.getElementById('cond').value, ship=+document.getElementById('ship').value||0;
- if(!price){alert('セール価格を入れてください');return}
- let pts = cond==='ok' ? Math.min(Math.floor((price-coupon)*rate/100), cap) : 0;
- const pay = price-coupon+ship, real = pay-pts;
- let warn = cond!=='ok' ? '<p class="bad"><strong>⚠️ そのポイント、付きません。</strong> '+(cond==='noentry'?'エントリーしていないため 0ポイントで計算しました。買う前に必ずエントリーを。':'金額条件に届いていないため 0ポイントで計算しました。条件のために買い足すと、節約が逆転することがあります。')+'</p>' : '';
- if(cap!==Infinity && Math.floor((price-coupon)*rate/100)>cap) warn+='<p class="mid"><strong>上限に当たりました。</strong> 計算上のポイントは上限 '+cap.toLocaleString()+' ポイントで止めています。</p>';
- let judge='';
- if(normal){ const off=(1-price/normal)*100; const realOff=(1-real/normal)*100; judge='<p>表示割引率は <b>'+off.toFixed(1)+'%OFF</b>、ポイント込みの実質では <b>'+realOff.toFixed(1)+'%OFF相当</b> です。</p>'+(off<1?'<p class="verdict bad">判定：名前だけセール寄り（通常とほぼ同額）</p>': realOff>=20?'<p class="verdict good">判定：本当にお得寄り</p>':'<p class="verdict mid">判定：普通（慌てて買うほどではない）</p>'); }
- document.getElementById('result').innerHTML='<p class="small">実質負担額（支払い − もらえるポイント）</p><div class="big">'+yen(real)+'</div><p>支払い額 '+yen(pay)+'（価格 '+yen(price)+' − クーポン '+yen(coupon)+' ＋ 送料 '+yen(ship)+'）<br>もらえるポイント '+pts.toLocaleString()+' ポイント（還元率 '+rate+'%）</p>'+warn+judge+'<p class="small">ポイントは「もらえたら使う」前提の目安です。期間限定ポイントは使い切れない場合があるため、実質価格は割り引いて考えるのが安全です。入力はブラウザ内だけで計算し、送信しません。</p><div class="card"><strong>この診断で、買い物の判断は前に進みましたか？</strong><br><button onclick="helped(this)">実質価格が分かって買う／買わないを決めた</button> <button onclick="helped(this)">条件の落とし穴に気づいた</button> <button onclick="helped(this)">変わらなかった</button><p id="thanks" class="small"></p></div>';
- if(window.gtag){gtag('event','calc_completed',{site:'sale'});gtag('event','helped_action',{site:'sale',action_type:'calc_completed'})}
- document.getElementById('result').scrollIntoView({behavior:'smooth'});
-}
+function calcSimple(){const price=+document.getElementById('price').value||0,rate=+document.getElementById('rate').value||0,capRaw=document.getElementById('cap').value,cap=capRaw===''?Infinity:+capRaw,ship=+document.getElementById('ship').value||0;if(!price){alert('価格を入れてください');return}const pts=Math.min(Math.floor(price*rate/100),cap);const real=price+ship-pts;document.getElementById('result').innerHTML='<p class="small">実質負担額</p><div class="big">'+yen(real)+'</div><p>支払い '+yen(price+ship)+' − ポイント '+pts.toLocaleString()+'pt</p>';if(window.gtag){gtag('event','calc_completed',{site:'sale'});gtag('event','helped_action',{site:'sale',action_type:'calc_completed'})}}
 function helped(b){if(window.gtag){gtag('event','helpful_selfreport',{site:'sale',answer:b.textContent});gtag('event','helped_action',{site:'sale',action_type:'selfreport'})}document.getElementById('thanks').textContent='ありがとうございます。助けた人数として数えます。'}
 </script>
