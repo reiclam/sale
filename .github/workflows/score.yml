@@ -1,0 +1,29 @@
+name: opinion-auto-scoring
+# お買い物AIオピニオン：判定の自動採点を毎日実行し、結果を台帳へコミットする。
+on:
+  schedule:
+    - cron: "0 0 * * *" # 毎日 09:00 JST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run scoring
+        run: python3 scripts/score.py
+      - name: Commit ledger if changed
+        run: |
+          if ! git diff --quiet -- opinion/ledger.json; then
+            git config user.name "opinion-scoring-bot"
+            git config user.email "info@reiclam.com"
+            git add opinion/ledger.json
+            git commit -m "自動採点: 台帳を更新"
+            git push
+          else
+            echo "台帳に変更なし"
+          fi

@@ -1,0 +1,1098 @@
+{
+ "name": "お買い物AIオピニオン 判定台帳",
+ "version": "1.0",
+ "generated_at": "2026-11-30T17:18:43+09:00",
+ "description": "買う前に判定し、買った後に答え合わせする買う側のAI「お買い物AIオピニオン」の判定台帳。全判定を匿名で記録し、判定が確定した時点で内容と採点ルールのハッシュ値をこのファイルに記録してGitHubリポジトリへコミットします。コミット履歴が、後から書き換えていないことの時刻つきの証拠になります。記録するのは商品・日時・価格・判定・根拠・予測のみで、個人情報は含みません。",
+ "operator": "レイクラム合同会社",
+ "scoring_rules": {
+  "version": "1.0",
+  "hash": "cd1fe118c2b7c36e40ed7006da3b5f54dfacd14b2e3ac64a55637ee7974d72eb",
+  "text": "採点ルール v1.0（2026-11-30に固定。以後の変更は版を上げ、旧版の判定には旧版を適用する）\n- 価格の確認先は、各判定に記録した確認URLの最安価格（税込）とする。\n- 「買う」: 確認日の最安価格が判定時価格の95%未満（5%を超える値下がり）なら外れ。それ以外は的中。\n- 「待つ」: 確認日の最安価格が判定時価格より1%を超えて安ければ的中。1%を超えて高ければ外れ。プラスマイナス1%以内は中立。\n- 「買わない」: 確認日に、判定時に挙げた買わない理由（価格・条件）が解消され、かつ最安価格が想定価格の90%未満になっていれば外れ。それ以外は的中。価格だけで決められない場合は手動検証とし、検証内容を文章で公開する。\n- 「条件を変える」: 変更先の条件で買った場合の実質価格が元の条件より安くなっていれば的中。価格で測れないものは手動検証とし、検証内容を文章で公開する。\n- 価格を取得できなかった場合は「検証不能」として、その事実と理由を公開する。\n- 手動検証の判定は、確認日に検証結果を文章で公開する。"
+ },
+ "gain_categories": {
+  "realized": "実現した得：実際に買った価格の差",
+  "avoided": "回避した損：購入後に判明した不要費用・失敗を避けられた額",
+  "virtual": "仮想節約：買わなかった場合の想定支出（実績の得には混ぜない）",
+  "time": "時間の得：比較・調査にかかった時間の削減"
+ },
+ "judgments": [
+  {
+   "id": "OP-0001",
+   "site": "sale",
+   "issued_at": "2026-11-28T11:00+09:00",
+   "converted": true,
+   "target": "Amazon ブラックフライデー全体（家電・日用品）",
+   "conclusion": "待つ",
+   "total": "実質総額は商品ごとに異なるため、この判定では総額を示しません。先行セール（11/27–29）で買わず、本セール（11/30–12/7）で価格を確認してから買う、という順番の判定です。",
+   "sources": [
+    [
+     "Amazon ブラックフライデー公式発表（当サイトの検証記事）",
+     "https://sale.reiclam.com/articles/amazon-pointup.html"
+    ],
+    [
+     "判定の初出（判定と訂正の記録）",
+     "https://sale.reiclam.com/record.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0（推奨先へのアフィリエイトリンクを置いていないため）",
+   "prediction": "本セール開始後に、先行セールより実質価格が下がる商品が出る。急がない物は本セールで確認してから買う方がよい。",
+   "check_due": "2026-12-08",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": null,
+   "hash": "f3757cda6439cecf812044d88d7534d998864bad6464ec30ea0a276fb308f0f0",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0002",
+   "site": "sale",
+   "issued_at": "2026-11-28T11:00+09:00",
+   "converted": true,
+   "target": "楽天市場 ブラックフライデー表記のセール",
+   "conclusion": "待つ",
+   "total": "楽天市場のブラックフライデーは2026年11月25日で終了済みです。今見かける「ブラックフライデー」表記は店舗独自のセールのため、セール価格としての根拠がありません。楽天で買う物は12月のスーパーセール（日程は公式発表待ち）まで待つ選択肢が残ります。",
+   "sources": [
+    [
+     "楽天ブラックフライデー終了の検証記事",
+     "https://sale.reiclam.com/articles/rakuten-bf-ended.html"
+    ],
+    [
+     "判定の初出（判定と訂正の記録）",
+     "https://sale.reiclam.com/record.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0",
+   "prediction": "終了済みのセール表記に乗って買う必要はない。次の大型セールまで待てる物は待つ方がよい。",
+   "check_due": "2026-12-08",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": null,
+   "hash": "6a5e1e8595bbfdb8d048eed3be6f20b4f408714d0bb69877c44a12e20480eae1",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0003",
+   "site": "sale",
+   "issued_at": "2026-11-28T11:43+09:00",
+   "converted": true,
+   "target": "シャープ 加湿器 HV-T75",
+   "conclusion": "買う",
+   "total": "掲載価格どうしの実質比較では、Amazon 18,500円（ポイントアップ2.0%想定で実質18,130円）が、楽天 19,100円（通常ポイント1%で実質18,927円）より797円安い、という暫定の計算です。前提：Amazonはプライム会員・エントリー済み・合計1万円以上。楽天は買い回り・SPUを考慮していません（条件がそろえば楽天の実質はさらに下がります）。楽天の価格は2026年11月28日に当サイトが商品ページで直接確認。Amazonの価格は他媒体の11月27日の検証記録に基づくため「暫定」と明記してきました。",
+   "sources": [
+    [
+     "楽天とAmazonの比較ページ",
+     "https://sale.reiclam.com/articles/rakuten-vs-amazon-bf.html"
+    ],
+    [
+     "判定の初出（判定と訂正の記録）",
+     "https://sale.reiclam.com/record.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0（当サイトが参加しているのは楽天アフィリエイトで、この判定の推奨先はAmazonのため）",
+   "prediction": "本セール開始の11月30日にAmazon価格を直接再確認し、暫定を外せるか決める。",
+   "check_due": "2026-12-08",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": 18500,
+   "hash": "15be5905cae2f956ed0d663b9b7e377ec4ff6231497ec5b5002c07544e62d35a",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0004",
+   "site": "sale",
+   "issued_at": "2026-11-28T12:00+09:00",
+   "converted": true,
+   "target": "Yahoo!ショッピング ECOVACS DEEBOT T50S OMNI（44,800円表示）",
+   "conclusion": "条件を変える",
+   "total": "表示価格44,800円（59%OFF表記）が公式会場に実在することは2026年11月28日に確認しました。ただし、お得かどうかは「通常価格」の根拠しだいです。通常価格の根拠を確認してから買う、という順番に変える判定です。",
+   "sources": [
+    [
+     "Yahoo!目玉商品の検証記事",
+     "https://sale.reiclam.com/articles/yahoo-dyson-ecovacs.html"
+    ],
+    [
+     "判定の初出（判定と訂正の記録）",
+     "https://sale.reiclam.com/record.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0",
+   "prediction": "表示価格の実在と割引の妥当性は別の話。通常価格の根拠を確認するまで「買い」とは言わない。",
+   "check_due": "2026-12-08",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": 44800,
+   "hash": "b6220112137b121e714ce2c93febdb0825b9011756080179dfbc001ebaffb7f1",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0005",
+   "site": "sale",
+   "issued_at": "2026-11-28T12:00+09:00",
+   "converted": true,
+   "target": "Yahoo!ショッピング Dyson Supersonic r（25,900円表示）",
+   "conclusion": "条件を変える",
+   "total": "表示価格25,900円（56%OFF表記）が公式会場に実在することは2026年11月28日に確認しました。OP-0004と同じく、お得かどうかは通常価格の根拠しだいで判断する、という順番に変える判定です。",
+   "sources": [
+    [
+     "Yahoo!目玉商品の検証記事",
+     "https://sale.reiclam.com/articles/yahoo-dyson-ecovacs.html"
+    ],
+    [
+     "判定の初出（判定と訂正の記録）",
+     "https://sale.reiclam.com/record.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0",
+   "prediction": "表示価格の実在と割引の妥当性は別の話。通常価格の根拠を確認するまで「買い」とは言わない。",
+   "check_due": "2026-12-08",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": 25900,
+   "hash": "59a54843b5ea4a9917b9e6ec6f44adbe04d178c0eaed740cf307da2574e2f980",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0006",
+   "site": "sale",
+   "issued_at": "2026-11-30T17:18:43+09:00",
+   "converted": false,
+   "target": "シャープ 加湿器 HV-T75-W [プレミアムホワイト]",
+   "conclusion": "買う",
+   "total": "価格.comの最安価格は18,500円（税込・送料無料の店舗、2026年11月30日確認）。直近30日の最安値は18,980円（11月19〜29日）で、本日さらに下がって30日間の最安水準にあります。ポイント還元まで含めた実質価格は買う店舗と条件で変わるため、ここでは表示の最安価格で判定しています。",
+   "sources": [
+    [
+     "価格.com HV-T75-W 価格推移（日別最安値）",
+     "https://kakaku.com/item/K0001653429/pricehistory/"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0（価格確認用のリンクで、アフィリエイトリンクではありません）",
+   "prediction": "2026年12月14日の価格.com最安価格が、判定時の18,500円から5%を超えて下がっていない（＝今買って損をしない）。",
+   "check_due": "2026-12-14",
+   "check_type": "auto_price",
+   "check_url": "https://kakaku.com/item/K0001653429/pricehistory/",
+   "price_at_judgment": 18500,
+   "hash": "152e2946295f77ae564f783710064ab09117d2fa53e30b51fbf29dbb5307cc62",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0007",
+   "site": "sale",
+   "issued_at": "2026-11-30T17:18:43+09:00",
+   "converted": false,
+   "target": "ダイソン Dyson Supersonic HD08 ULF DBBC EX [ダークブルー/コッパー]",
+   "conclusion": "待つ",
+   "total": "価格.comの最安価格は25,000円（税込、2026年11月29日の価格を11月30日に確認）。10月31日の32,800円から、ほぼ下がり続けて25,000円まで来ています。11月10日以降は下がる日の方が多く、下げ止まりが確認できていません。今の価格で急いで買う理由が薄い、という判定です。",
+   "sources": [
+    [
+     "価格.com Dyson Supersonic HD08 価格推移（日別最安値）",
+     "https://kakaku.com/item/K0001788556/pricehistory/"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0（価格確認用のリンクで、アフィリエイトリンクではありません）",
+   "prediction": "2026年12月14日の価格.com最安価格が、判定時の25,000円より下がっている、または同水準にとどまる。",
+   "check_due": "2026-12-14",
+   "check_type": "auto_price",
+   "check_url": "https://kakaku.com/item/K0001788556/pricehistory/",
+   "price_at_judgment": 25000,
+   "hash": "29c2fd72feb40da73321a3bc253afbd0042695af26a097502f15ea458f3184ce",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0008",
+   "site": "gamepc",
+   "issued_at": "2026-11-28T12:00+09:00",
+   "converted": true,
+   "target": "モンスターハンターワイルズをフルHDで遊ぶための RTX 5080級・4K帯構成",
+   "conclusion": "買わない",
+   "total": "4K／最高設定帯の想定総額は、本体約36万〜50万円＋モニター約6万〜10万円（周辺機器込みの目安、2026年11月28日確認の国内BTO掲載価格の幅）。フルHDで遊ぶなら「フルHD快適」帯（本体約17万〜21万円＋モニター約2.2万〜3.5万円）で足ります。差額は仮想節約（買わなかった場合の想定支出）として、実績の数字には混ぜません。",
+   "sources": [
+    [
+     "ゲーミングPCの相談室トップ（構成帯の目安）",
+     "https://gamepc.reiclam.com/"
+    ],
+    [
+     "ワイルズの構成を詳しく",
+     "https://gamepc.reiclam.com/articles/wilds-spec.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0（「買わない」判定のため、購入リンクを置いていません）",
+   "prediction": "ワイルズの公式推奨スペック（RTX 2060 Super／RX 6600級・フルHD60fpsは中設定＋フレーム生成前提）に変更がなければ、フルHDでは4K帯構成は過剰なまま。",
+   "check_due": "2026-12-14",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": null,
+   "hash": "af9813f293564453ebd2fc181761e20e665332b52a7cede6ed6fbe26f961dd8c",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0009",
+   "site": "gamepc",
+   "issued_at": "2026-11-28T12:00+09:00",
+   "converted": true,
+   "target": "VALORANTを144fpsで遊ぶためのハイエンドGPU構成",
+   "conclusion": "買わない",
+   "total": "VALORANTの公式の144fps帯はGTX 1050 Ti級です。今の入門〜フルHD快適帯（本体約11万〜21万円の目安、2026年11月28日確認）で大きく上回ります。ハイエンドGPUに払う差額は、競技用途では画面の滑らかさにほぼつながりません。浮いた分は高Hzモニターへ回す方が効きます。差額は仮想節約として扱い、実績には混ぜません。",
+   "sources": [
+    [
+     "VALORANTを144fpsで安く",
+     "https://gamepc.reiclam.com/articles/valorant-144.html"
+    ],
+    [
+     "ゲーミングPCの相談室トップ（構成帯の目安）",
+     "https://gamepc.reiclam.com/"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0（「買わない」判定のため、購入リンクを置いていません）",
+   "prediction": "VALORANTの公式スペック表に変更がなければ、144fps帯の要求水準は入門構成のまま。",
+   "check_due": "2026-12-14",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": null,
+   "hash": "1eea20b2f6e4e5b0f5d9b51a76b64bd89c8894c0f44ef4919b8d07e749a11888",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  },
+  {
+   "id": "OP-0010",
+   "site": "gamepc",
+   "issued_at": "2026-11-28T12:00+09:00",
+   "converted": true,
+   "target": "今のPCでゲームが動かないときの本体買い替え",
+   "conclusion": "条件を変える",
+   "total": "いきなり本体を買い替える順番を変える判定です。先に①画質設定と解像度を下げる（費用ゼロ）→②グラボだけ交換（電源容量とケースの長さが条件）→③本体買い替え、の順で確認します。メモリ8GB／HDD保存なら、16GB化とSSD化が安くて効きます。",
+   "sources": [
+    [
+     "今のPCでこのゲーム動く？買い替えは必要？",
+     "https://gamepc.reiclam.com/qa/upgrade-or-wait.html"
+    ]
+   ],
+   "reward_jpy": 0,
+   "reward_note": "この判定のリンク経由で当社に入る額：¥0",
+   "prediction": "買い替え前に設定変更と部分交換を確認する順番は、各ゲームの公式推奨スペックが大きく変わらない限り有効なまま。",
+   "check_due": "2026-12-14",
+   "check_type": "manual",
+   "check_url": null,
+   "price_at_judgment": null,
+   "hash": "4319b6eaaf9cc68431adcbc074215703a1b6308b987674156df075e80702e264",
+   "rules_version": "1.0",
+   "status": "採点待ち",
+   "scoring": null,
+   "registered_at": "2026-11-30T17:18:43+09:00"
+  }
+ ],
+ "backtest": {
+  "note": "過去データでの事前検証。本番の判定とは分けて表示します。価格.comの価格推移ページに残る日別最安値（税込、直近30日間）に、判定ロジックを機械的に当て、14日後の価格で採点しました。",
+  "data_period": "2026-10-31〜2026-11-29（判定は10-31〜11-15、採点は各判定の14日後）",
+  "checked_at": "2026-11-30",
+  "sources": [
+   {
+    "product": "ダイソン Dyson Supersonic HD08 ULF DBBC EX [ダークブルー/コッパー]",
+    "url": "https://kakaku.com/item/K0001788556/pricehistory/"
+   },
+   {
+    "product": "シャープ HV-T75-W [プレミアムホワイト]",
+    "url": "https://kakaku.com/item/K0001653429/pricehistory/"
+   }
+  ],
+  "logic_bt1": "BT-1：当日価格が直近7日間の最安値の+1%以内なら「買う」、それより高ければ「待つ」。採点はルールv1.0と同じ。",
+  "logic_bt2": "BT-2：BT-1に下げ止まりの条件を追加。当日価格が直近7日最安値の+1%以内で、かつ7日前の価格から2%を超えて下げていない場合だけ「買う」。それ以外は「待つ」。BT-2は、BT-1が下落の続く相場で外れ続けた結果を見て作った改訂版です。過去データへの当てはめ（インサンプル）の成績であり、本番での成績を保証しません。本番の価格判定はBT-2の考え方を土台にし、成績は本番の台帳で別に公開します。",
+  "bt1": {
+   "total": {
+    "judgments": 32,
+    "hit": 18,
+    "miss": 12,
+    "neutral": 2,
+    "hit_rate_excl_neutral": 60.0
+   },
+   "per_product": {
+    "Dyson Supersonic HD08 ULF DBBC EX": {
+     "judgments": 16,
+     "hit": 4,
+     "miss": 12,
+     "neutral": 0,
+     "hit_rate_excl_neutral": 25.0,
+     "rows": [
+      {
+       "date": "2026-10-31",
+       "price": 32800,
+       "low7": 32800,
+       "verdict": "買う",
+       "check_date": "2026-11-14",
+       "price_14d": 30491,
+       "diff": -2309,
+       "pct": -7.04,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-01",
+       "price": 32800,
+       "low7": 32800,
+       "verdict": "買う",
+       "check_date": "2026-11-15",
+       "price_14d": 30000,
+       "diff": -2800,
+       "pct": -8.54,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-02",
+       "price": 36080,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-16",
+       "price_14d": 29796,
+       "diff": -6284,
+       "pct": -17.42,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-03",
+       "price": 48875,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-17",
+       "price_14d": 29507,
+       "diff": -19368,
+       "pct": -39.63,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-04",
+       "price": 48875,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-18",
+       "price_14d": 29178,
+       "diff": -19697,
+       "pct": -40.3,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-05",
+       "price": 36080,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-19",
+       "price_14d": 28981,
+       "diff": -7099,
+       "pct": -19.68,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-06",
+       "price": 32800,
+       "low7": 32800,
+       "verdict": "買う",
+       "check_date": "2026-11-20",
+       "price_14d": 28177,
+       "diff": -4623,
+       "pct": -14.09,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-07",
+       "price": 32780,
+       "low7": 32780,
+       "verdict": "買う",
+       "check_date": "2026-11-21",
+       "price_14d": 27487,
+       "diff": -5293,
+       "pct": -16.15,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-08",
+       "price": 32780,
+       "low7": 32780,
+       "verdict": "買う",
+       "check_date": "2026-11-22",
+       "price_14d": 26998,
+       "diff": -5782,
+       "pct": -17.64,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-09",
+       "price": 32780,
+       "low7": 32780,
+       "verdict": "買う",
+       "check_date": "2026-11-23",
+       "price_14d": 26526,
+       "diff": -6254,
+       "pct": -19.08,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-10",
+       "price": 31490,
+       "low7": 31490,
+       "verdict": "買う",
+       "check_date": "2026-11-24",
+       "price_14d": 25988,
+       "diff": -5502,
+       "pct": -17.47,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-11",
+       "price": 31451,
+       "low7": 31451,
+       "verdict": "買う",
+       "check_date": "2026-11-25",
+       "price_14d": 25703,
+       "diff": -5748,
+       "pct": -18.28,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-12",
+       "price": 30900,
+       "low7": 30900,
+       "verdict": "買う",
+       "check_date": "2026-11-26",
+       "price_14d": 24999,
+       "diff": -5901,
+       "pct": -19.1,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-13",
+       "price": 30668,
+       "low7": 30668,
+       "verdict": "買う",
+       "check_date": "2026-11-27",
+       "price_14d": 24999,
+       "diff": -5669,
+       "pct": -18.49,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-14",
+       "price": 30491,
+       "low7": 30491,
+       "verdict": "買う",
+       "check_date": "2026-11-28",
+       "price_14d": 24999,
+       "diff": -5492,
+       "pct": -18.01,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-15",
+       "price": 30000,
+       "low7": 30000,
+       "verdict": "買う",
+       "check_date": "2026-11-29",
+       "price_14d": 25000,
+       "diff": -5000,
+       "pct": -16.67,
+       "result": "外れ"
+      }
+     ]
+    },
+    "シャープ HV-T75-W": {
+     "judgments": 16,
+     "hit": 14,
+     "miss": 0,
+     "neutral": 2,
+     "hit_rate_excl_neutral": 100.0,
+     "rows": [
+      {
+       "date": "2026-10-31",
+       "price": 20200,
+       "low7": 20200,
+       "verdict": "買う",
+       "check_date": "2026-11-14",
+       "price_14d": 21800,
+       "diff": 1600,
+       "pct": 7.92,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-01",
+       "price": 22300,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-15",
+       "price_14d": 21800,
+       "diff": -500,
+       "pct": -2.24,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-02",
+       "price": 22300,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-16",
+       "price_14d": 21800,
+       "diff": -500,
+       "pct": -2.24,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-03",
+       "price": 21212,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-17",
+       "price_14d": 21010,
+       "diff": -202,
+       "pct": -0.95,
+       "result": "中立"
+      },
+      {
+       "date": "2026-11-04",
+       "price": 21212,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-18",
+       "price_14d": 21010,
+       "diff": -202,
+       "pct": -0.95,
+       "result": "中立"
+      },
+      {
+       "date": "2026-11-05",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-19",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-06",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-20",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-07",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-21",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-08",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-22",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-09",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-23",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-10",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-24",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-11",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-25",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-12",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-26",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-13",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-27",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-14",
+       "price": 21800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-28",
+       "price_14d": 18980,
+       "diff": -2820,
+       "pct": -12.94,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-15",
+       "price": 21800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-29",
+       "price_14d": 18980,
+       "diff": -2820,
+       "pct": -12.94,
+       "result": "的中"
+      }
+     ]
+    }
+   }
+  },
+  "bt2": {
+   "total": {
+    "judgments": 32,
+    "hit": 25,
+    "miss": 5,
+    "neutral": 2,
+    "hit_rate_excl_neutral": 83.3
+   },
+   "per_product": {
+    "Dyson Supersonic HD08 ULF DBBC EX": {
+     "judgments": 16,
+     "hit": 11,
+     "miss": 5,
+     "neutral": 0,
+     "hit_rate_excl_neutral": 68.8,
+     "rows": [
+      {
+       "date": "2026-10-31",
+       "price": 32800,
+       "low7": 32800,
+       "verdict": "買う",
+       "check_date": "2026-11-14",
+       "price_14d": 30491,
+       "diff": -2309,
+       "pct": -7.04,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-01",
+       "price": 32800,
+       "low7": 32800,
+       "verdict": "買う",
+       "check_date": "2026-11-15",
+       "price_14d": 30000,
+       "diff": -2800,
+       "pct": -8.54,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-02",
+       "price": 36080,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-16",
+       "price_14d": 29796,
+       "diff": -6284,
+       "pct": -17.42,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-03",
+       "price": 48875,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-17",
+       "price_14d": 29507,
+       "diff": -19368,
+       "pct": -39.63,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-04",
+       "price": 48875,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-18",
+       "price_14d": 29178,
+       "diff": -19697,
+       "pct": -40.3,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-05",
+       "price": 36080,
+       "low7": 32800,
+       "verdict": "待つ",
+       "check_date": "2026-11-19",
+       "price_14d": 28981,
+       "diff": -7099,
+       "pct": -19.68,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-06",
+       "price": 32800,
+       "low7": 32800,
+       "verdict": "買う",
+       "check_date": "2026-11-20",
+       "price_14d": 28177,
+       "diff": -4623,
+       "pct": -14.09,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-07",
+       "price": 32780,
+       "low7": 32780,
+       "verdict": "買う",
+       "check_date": "2026-11-21",
+       "price_14d": 27487,
+       "diff": -5293,
+       "pct": -16.15,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-08",
+       "price": 32780,
+       "low7": 32780,
+       "verdict": "買う",
+       "check_date": "2026-11-22",
+       "price_14d": 26998,
+       "diff": -5782,
+       "pct": -17.64,
+       "result": "外れ"
+      },
+      {
+       "date": "2026-11-09",
+       "price": 32780,
+       "low7": 32780,
+       "verdict": "待つ",
+       "check_date": "2026-11-23",
+       "price_14d": 26526,
+       "diff": -6254,
+       "pct": -19.08,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-10",
+       "price": 31490,
+       "low7": 31490,
+       "verdict": "待つ",
+       "check_date": "2026-11-24",
+       "price_14d": 25988,
+       "diff": -5502,
+       "pct": -17.47,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-11",
+       "price": 31451,
+       "low7": 31451,
+       "verdict": "待つ",
+       "check_date": "2026-11-25",
+       "price_14d": 25703,
+       "diff": -5748,
+       "pct": -18.28,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-12",
+       "price": 30900,
+       "low7": 30900,
+       "verdict": "待つ",
+       "check_date": "2026-11-26",
+       "price_14d": 24999,
+       "diff": -5901,
+       "pct": -19.1,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-13",
+       "price": 30668,
+       "low7": 30668,
+       "verdict": "待つ",
+       "check_date": "2026-11-27",
+       "price_14d": 24999,
+       "diff": -5669,
+       "pct": -18.49,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-14",
+       "price": 30491,
+       "low7": 30491,
+       "verdict": "待つ",
+       "check_date": "2026-11-28",
+       "price_14d": 24999,
+       "diff": -5492,
+       "pct": -18.01,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-15",
+       "price": 30000,
+       "low7": 30000,
+       "verdict": "待つ",
+       "check_date": "2026-11-29",
+       "price_14d": 25000,
+       "diff": -5000,
+       "pct": -16.67,
+       "result": "的中"
+      }
+     ]
+    },
+    "シャープ HV-T75-W": {
+     "judgments": 16,
+     "hit": 14,
+     "miss": 0,
+     "neutral": 2,
+     "hit_rate_excl_neutral": 100.0,
+     "rows": [
+      {
+       "date": "2026-10-31",
+       "price": 20200,
+       "low7": 20200,
+       "verdict": "買う",
+       "check_date": "2026-11-14",
+       "price_14d": 21800,
+       "diff": 1600,
+       "pct": 7.92,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-01",
+       "price": 22300,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-15",
+       "price_14d": 21800,
+       "diff": -500,
+       "pct": -2.24,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-02",
+       "price": 22300,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-16",
+       "price_14d": 21800,
+       "diff": -500,
+       "pct": -2.24,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-03",
+       "price": 21212,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-17",
+       "price_14d": 21010,
+       "diff": -202,
+       "pct": -0.95,
+       "result": "中立"
+      },
+      {
+       "date": "2026-11-04",
+       "price": 21212,
+       "low7": 20200,
+       "verdict": "待つ",
+       "check_date": "2026-11-18",
+       "price_14d": 21010,
+       "diff": -202,
+       "pct": -0.95,
+       "result": "中立"
+      },
+      {
+       "date": "2026-11-05",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-19",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-06",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-20",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-07",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-21",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-08",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-22",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-09",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-23",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-10",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-24",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-11",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-25",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-12",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-26",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-13",
+       "price": 19800,
+       "low7": 19800,
+       "verdict": "買う",
+       "check_date": "2026-11-27",
+       "price_14d": 18980,
+       "diff": -820,
+       "pct": -4.14,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-14",
+       "price": 21800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-28",
+       "price_14d": 18980,
+       "diff": -2820,
+       "pct": -12.94,
+       "result": "的中"
+      },
+      {
+       "date": "2026-11-15",
+       "price": 21800,
+       "low7": 19800,
+       "verdict": "待つ",
+       "check_date": "2026-11-29",
+       "price_14d": 18980,
+       "diff": -2820,
+       "pct": -12.94,
+       "result": "的中"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "user_reports": []
+}
