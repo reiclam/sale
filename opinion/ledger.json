@@ -45,8 +45,23 @@
    "price_at_judgment": null,
    "hash": "f3757cda6439cecf812044d88d7534d998864bad6464ec30ea0a276fb308f0f0",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-08",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-08分）：Amazon公式発表で先行セール2026-11-27〜29、本セール2026-11-30〜12-07を確認。本セール開始後に先行セール時点より安くなった商品の具体例として、iPhone 16 Plus（128GB）144,800円→121,900円、iPhone 17 Pro Max（1TB）284,800円→261,900円（いずれも本セールからセール対象、媒体の155点実測比較）を確認した。予測「本セール開始後に、先行セールより実質価格が下がる商品が出る」は当たった。ただし比較155点中132点は同価格で、「待てば一般に安くなる」わけではないこともあわせて記録する。",
+    "sources": [
+     [
+      "Amazon公式 ブラックフライデー開催発表",
+      "https://press.aboutamazon.com/jp/2026/11/black-friday-2026"
+     ],
+     [
+      "flick! 先行セールと本セールの価格比較（155点実測）",
+      "https://www.funq.jp/flick/article/1102294/"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -76,8 +91,23 @@
    "price_at_judgment": null,
    "hash": "6a5e1e8595bbfdb8d048eed3be6f20b4f408714d0bb69877c44a12e20480eae1",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-08",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-08分）：楽天グループ公式発表で、楽天市場ブラックフライデーは2026-11-19 20時〜11-25 1時59分で終了済みだったこと、12月の楽天スーパーSALEが2026-12-04 20時〜12-11 1時59分に実際に開催されたことを確認した。「終了済みのセール表記に乗って買う必要はなく、次の大型セールまで待てる」という判定の前提は正しかった。特定商品で待った方が得だったかどうかは、商品を特定した価格比較をしていないため未確認として残す。",
+    "sources": [
+     [
+      "楽天グループ公式 ブラックフライデーセール開催",
+      "https://corp.rakuten.co.jp/news/update/2026/1112_01.html"
+     ],
+     [
+      "楽天グループ公式 2026年12月の楽天スーパーSALE",
+      "https://corp.rakuten.co.jp/news/update/2026/1203_01.html"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -107,8 +137,19 @@
    "price_at_judgment": 18500,
    "hash": "15be5905cae2f956ed0d663b9b7e377ec4ff6231497ec5b5002c07544e62d35a",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "検証不能",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-08",
+    "result": "検証不能",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-08分）：予測は「本セール開始の11月30日にAmazon価格を直接再確認し、暫定を外せるか決める」だったが、Amazonの2026-11-30時点の価格（暫定18,500円）を後から直接確認できる出典が得られなかった。価格.comの価格推移はAmazonを集計対象から除外しており、同日・確認日の最安値（Amazon除く）は18,980円で横ばいだった。暫定を外す根拠が得られていないため、この判定は検証不能として確定し、暫定のままだったことを記録に残す。",
+    "sources": [
+     [
+      "価格.com HV-T75-W 価格推移（Amazonは集計対象外）",
+      "https://kakaku.com/item/K0001653429/pricehistory/"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -138,8 +179,23 @@
    "price_at_judgment": 44800,
    "hash": "b6220112137b121e714ce2c93febdb0825b9011756080179dfbc001ebaffb7f1",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-08",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-08分）：59%OFFの基準価格109,800円は、ECOVACS公式ストアの表示価格・発売時のメーカー希望小売価格として実在することを確認した。一方で実売はセール期に4万円台まで下がるのが常態で（例：2026年10月プライム感謝祭39,800円、Amazonブラックフライデー49,800円）、44,800円はその実売帯の中にある。「通常価格の根拠を確認するまで買いとは言わない」という順番の判定は、割引率の見た目と実勢価格がずれる実例として有効だった。",
+    "sources": [
+     [
+      "ECOVACS Japan公式 DEEBOT T50S OMNI",
+      "https://www.ecovacs.com/jp/shop/deebot-robotic-vacuum-cleaner/t50s-omni-black"
+     ],
+     [
+      "時事ドットコム掲載 エコバックス発表（プライム感謝祭39,800円）",
+      "https://www.jiji.com/jc/article?k=000000173.000017926&g=prt"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -169,8 +225,23 @@
    "price_at_judgment": 25900,
    "hash": "59a54843b5ea4a9917b9e6ec6f44adbe04d178c0eaed740cf307da2574e2f980",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-08",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-08分）：56%OFFの基準価格59,000円は発売時のダイソン直販価格として実在することを確認した（希望小売価格はオープンプライス）。一方で実勢価格は2万円台前半〜3万円弱の水準で、25,900円は割引率の見た目ほど突出した安さではない。「通常価格の根拠を確認してから買う」という順番の判定は有効だった。ダイソン公式ストア自体の現在の表示価格は取得できず未確認。",
+    "sources": [
+     [
+      "家電Watch Dyson Supersonic r 発売記事（直販価格59,000円）",
+      "https://kaden.watch.impress.co.jp/docs/news/1585250.html"
+     ],
+     [
+      "ヨドバシ.com Dyson Supersonic r（オープンプライス）",
+      "https://www.yodobashi.com/product/100000001008425133/"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -272,8 +343,19 @@
    "price_at_judgment": null,
    "hash": "af9813f293564453ebd2fc181761e20e665332b52a7cede6ed6fbe26f961dd8c",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-14",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-14分）：カプコン公式の現在の推奨スペックは、GPUがRTX 2060 Super／RX 6600級、グラフィック中設定で1080p／60fps（フレーム生成有効時）で、判定時の前提と一致し、変更の告知は見当たらなかった。フルHDで遊ぶ場合に4K帯構成が過剰であるという「買わない」判定は、確認日時点でそのまま有効だった。",
+    "sources": [
+     [
+      "カプコン公式 Monster Hunter Wilds（推奨スペック）",
+      "https://store.captown.capcom.com/en/products/805461-jp"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -303,8 +385,19 @@
    "price_at_judgment": null,
    "hash": "1eea20b2f6e4e5b0f5d9b51a76b64bd89c8894c0f44ef4919b8d07e749a11888",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-14",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-14分）：Riot公式サポートの現在の記載で、VALORANTのハイエンド動作環境（144 FPS）のGPUはGTX 1050 Ti／Radeon R7 370／Intel Arc A310級のままで、判定時の前提と一致した。144fps用途にハイエンドGPU構成は過剰であるという「買わない」判定は、確認日時点でそのまま有効だった。",
+    "sources": [
+     [
+      "Riot公式 VALORANT PCの必要動作環境と推奨動作環境",
+      "https://support.riotgames.com/ja-jp/valorant/support-tools/minimum-recommended-pc-specs"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   },
   {
@@ -330,8 +423,23 @@
    "price_at_judgment": null,
    "hash": "4319b6eaaf9cc68431adcbc074215703a1b6308b987674156df075e80702e264",
    "rules_version": "1.0",
-   "status": "採点待ち",
-   "scoring": null,
+   "status": "的中",
+   "scoring": {
+    "checked_at": "2026-12-16T07:50:00+09:00",
+    "check_due": "2026-12-14",
+    "result": "的中",
+    "verification": "手動検証（2026-12-16実施、確認日2026-12-14分）：OP-0008・OP-0009の確認のとおり、ワイルズの推奨スペックとVALORANTの144fps帯スペックは判定時から大きく変わっていない。「設定変更→グラボだけ交換→本体買い替え」の順で確認するという判定は、確認日時点で有効なままだった。",
+    "sources": [
+     [
+      "カプコン公式 Monster Hunter Wilds（推奨スペック）",
+      "https://store.captown.capcom.com/en/products/805461-jp"
+     ],
+     [
+      "Riot公式 VALORANT PCの必要動作環境と推奨動作環境",
+      "https://support.riotgames.com/ja-jp/valorant/support-tools/minimum-recommended-pc-specs"
+     ]
+    ]
+   },
    "registered_at": "2026-11-30T17:18:43+09:00"
   }
  ],
@@ -1115,5 +1223,5 @@
   }
  },
  "user_reports": [],
- "last_scored_at": "2026-12-14T10:33:09+09:00"
+ "last_scored_at": "2026-12-16T07:50:00+09:00"
 }
