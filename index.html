@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>今、本当に安いのはどこ？｜AIセール診断室</title>
+<link rel="canonical" href="https://sale.reiclam.com/">
 <meta name="description" content="Amazon・楽天・Yahoo!ショッピングのセールを、値引き・ポイント・送料まで計算した実質価格で比較。今買うべきか、待つべきか、今日確認した価格で答えます。">
 <meta property="og:title" content="今、本当に安いのはどこ？｜AIセール診断室"><meta property="og:description" content="割引率ではなく、あなたが実際に払う金額で比べます。3モールのセールを実質価格で診断。"><meta property="og:type" content="website">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4NX6DR7S5L"></script>
@@ -108,6 +109,7 @@ footer{border-top:1px solid var(--line)}footer .in{max-width:1060px;margin:auto;
 <div id="result" style="margin-top:16px"></div>
 <p class="small">この計算機はブラウザの中で計算するだけで、入力内容は送信・保存されません。</p></div></details>
 </main>
+<div class="hotline" style="border-top:1px solid #e7e5e0;padding:16px 20px;font-size:14px;line-height:1.7">セール表示・ポイント条件・返品や解約のことで、販売店と話が進まないときは、消費者ホットライン <strong>188</strong>（いやや）へ相談できます。局番なしで、最寄りの消費生活センター等につながります。</div>
 <footer><div class="in">運営：レイクラム合同会社（info@reiclam.com）｜ <a href="privacy.html">個人情報について</a> ｜ 価格は変動します。購入前に公式ページで最終確認してください。｜ 当サイトは楽天アフィリエイトに参加しています（各記事・比較で報酬の有無を明示します）。</div></footer>
 <script>function yen(n){return n.toLocaleString()+'円'}function calcSimple(){const price=+document.getElementById('price').value||0,rate=+document.getElementById('rate').value||0,capRaw=document.getElementById('cap').value,cap=capRaw===''?Infinity:+capRaw,ship=+document.getElementById('ship').value||0;if(!price){alert('価格を入れてください');return}const pts=Math.min(Math.floor(price*rate/100),cap);const real=price+ship-pts;document.getElementById('result').innerHTML='<p class="small">ポイント考慮後の実質価格（支払額は '+yen(price+ship)+' です）</p><div class="big">'+yen(real)+'</div><p>獲得ポイント '+pts.toLocaleString()+'pt</p>';helped('calc_completed')}</script>
 </body></html>
