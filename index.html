@@ -106,11 +106,13 @@ footer{border-top:1px solid var(--line)}footer .in{max-width:1060px;margin:auto;
 <label>ポイント還元率（%）</label><input id="rate" type="number" value="0" step="0.1">
 <label>ポイント還元上限（ポイント）※なしは空欄</label><input id="cap" type="number">
 <label>送料（円）</label><input id="ship" type="number" value="0">
+<label>還元対象額（円）※任意。ポイントが付く対象の金額（消費税・送料・ラッピング料を除いた額）。楽天「5と0のつく日」の追加1倍などを出すときに入力。空欄のときは、表示価格（税込）×率の概算になります</label><input id="base" type="number" placeholder="例：30000">
 <button class="calc" onclick="calcSimple()">実質価格を出す</button>
+<p class="small">注意：楽天「5と0のつく日」の追加1倍は、消費税・送料・ラッピング料を除いた対象額に対して計算し、上限は月間合計の残りを使います（4倍全体への上限ではありません）。この計算機の結果は、入力した税込額×率の概算、または対象額×率の計算で、公式条件による実際の付与額ではありません。実際の付与は各公式ページの条件で確認してください。</p>
 <div id="result" style="margin-top:16px"></div>
 <p class="small">この計算機はブラウザの中で計算するだけで、入力内容は送信・保存されません。</p></div></details>
 </main>
 <div class="hotline" style="border-top:1px solid #e7e5e0;padding:16px 20px;font-size:14px;line-height:1.7">セール表示・ポイント条件・返品や解約のことで、販売店と話が進まないときは、消費者ホットライン <strong>188</strong>（いやや）へ相談できます。局番なしで、最寄りの消費生活センター等につながります。</div>
 <footer><div class="in">運営：レイクラム合同会社（info@reiclam.com）｜ <a href="privacy.html">個人情報について</a> ｜ 価格は変動します。購入前に公式ページで最終確認してください。｜ 当サイトは楽天アフィリエイトに参加しています（各記事・比較で報酬の有無を明示します）。</div></footer>
-<script>function yen(n){return n.toLocaleString()+'円'}function calcSimple(){const price=+document.getElementById('price').value||0,rate=+document.getElementById('rate').value||0,capRaw=document.getElementById('cap').value,cap=capRaw===''?Infinity:+capRaw,ship=+document.getElementById('ship').value||0;if(!price){alert('価格を入れてください');return}const pts=Math.min(Math.floor(price*rate/100),cap);const real=price+ship-pts;document.getElementById('result').innerHTML='<p class="small">ポイント考慮後の実質価格（支払額は '+yen(price+ship)+' です）</p><div class="big">'+yen(real)+'</div><p>獲得ポイント '+pts.toLocaleString()+'pt</p>';helped('calc_completed')}</script>
+<script>function yen(n){return n.toLocaleString()+'円'}function calcSimple(){const price=+document.getElementById('price').value||0,rate=+document.getElementById('rate').value||0,capRaw=document.getElementById('cap').value,cap=capRaw===''?Infinity:+capRaw,ship=+document.getElementById('ship').value||0,baseRaw=document.getElementById('base').value,base=baseRaw===''?price:+baseRaw,mode=baseRaw===''?'概算（税込の表示価格×率）':'対象額×率';if(!price){alert('価格を入れてください');return}const pts=Math.min(Math.floor(base*rate/100),cap);const real=price+ship-pts;document.getElementById('result').innerHTML='<p class="small">ポイント考慮後の実質価格（支払額は '+yen(price+ship)+' です。ポイントは'+mode+'で計算）</p><div class="big">'+yen(real)+'</div><p>獲得ポイント '+pts.toLocaleString()+'pt</p>';helped('calc_completed')}</script>
 <script>(function(){var now=new Date();document.querySelectorAll("[data-end-jst]").forEach(function(el){if(now>=new Date(el.getAttribute("data-end-jst"))){el.textContent=el.getAttribute("data-ended")}})})();</script></body></html>
