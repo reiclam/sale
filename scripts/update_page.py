@@ -32,10 +32,26 @@ def cell_html(e):
     chk = "価格の自動採点" if e["check_type"] == "auto_price" else "手動検証（結果を文章で公開）"
     price = (f'判定時の確認価格：{yen(e["price_at_judgment"])}' if e.get("price_at_judgment")
              else "判定時の確認価格：価格そのものへの判定ではないため、なし")
-    head = f'確認日：{esc(e["check_due"])}／方法：{chk}／状態：{esc(e["status"])}<br>{price}'
+    disp = "確認日未到来・途中経過（採点待ち）" if e.get("interim_scoring") else e["status"]
+    head = f'確認日：{esc(e["check_due"])}／方法：{chk}／状態：{esc(disp)}<br>{price}'
     s = e.get("scoring")
     if not s:
-        return head
+        it = e.get("interim_scoring")
+        if not it:
+            return head
+        parts = [head, f'<br><strong>途中経過（{esc(it["checked_at"][:10])}時点の確認・未確定）</strong>'
+                 f'：この時点では「{esc(it["result"])}」と記録しましたが、確認日がまだ到来していないため確定ではありません。'
+                 f'確定は確認日（{esc(e["check_due"])}）に正規の採点で行います。']
+        if it.get("verification"):
+            parts.append(f'<br>{esc(it["verification"])}')
+        if it.get("reason"):
+            parts.append(f'<br>{esc(it["reason"])}')
+        srcs = it.get("sources") or []
+        if srcs:
+            links = "／".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>'
+                               for t, u in srcs)
+            parts.append(f'<br>途中確認の出典：{links}')
+        return "".join(parts)
     parts = [head, f'<br><strong>答え合わせ結果：{esc(s["result"])}</strong>'
              f'（採点実施：{esc(s["checked_at"][:10])}）']
     if s.get("price_at_check") is not None:
@@ -73,7 +89,8 @@ def main():
         "scored": f"{len(scored)}件",
         "hit_rate": hit_rate,
         "scored_label": (f"採点済み（的中{hit}件／外れ{miss}件／中立{neutral}件／検証不能{unverifiable}件、"
-                         f"最終採点{last}）" if scored else "採点済み"),
+                         f"最終採点{last}）" + (f"。ほかに確認日未到来・途中経過{total - len(scored)}件" if total > len(scored) else "")
+                         if scored else "採点済み"),
         "hit_label": (f"的中率（的中{hit}件／的中+外れ{denom}件。中立・検証不能は分母に入れていません）"
                       if denom else "的中率（採点が始まってから公開します）"),
     }
